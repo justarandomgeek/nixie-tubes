@@ -165,7 +165,7 @@ local typecode = {
 }
 map[sunpack(">i4", "TYPE")] = typecode
 
-local function time_format(value, hex)
+local function tick_time_format(value, hex)
     local sign = value < 0 and "-" or ""
     value = mabs(value)
     local ticks = value % 60
@@ -184,14 +184,110 @@ local function time_format(value, hex)
       return sformat("%s%i.%02i", sign, seconds, ticks)
     end
   end
+local function second_time_format(value, hex)
+    local sign = value < 0 and "-" or ""
+    value = mabs(value)
+    local seconds = value % 60
+    local minutes = mfloor(value / (60)) % 60
+    local hours = mfloor(value / (60*60)) % 24
+    local days = mfloor(value / (60*60*24))
+
+    if days > 0 then
+      return sformat("%s%iD %02i:%02i:%02i", sign, days, hours, minutes, seconds)
+    elseif hours > 0 then
+      return sformat("%s%i:%02i:%02i", sign, hours, minutes, seconds)
+    elseif minutes > 0 then
+      return sformat("%s%i:%02i", sign, minutes, seconds)
+    else
+      return sformat("%s%i", sign, seconds)
+    end
+  end
+local function minute_time_format(value, hex)
+    local sign = value < 0 and "-" or ""
+    value = mabs(value)
+    local minutes = value % 60
+    local hours = mfloor(value / 60) % 24
+    local days = mfloor(value / (60*24))
+
+    if days > 0 then
+      return sformat("%s%iD %02i:%02i", sign, days, hours, minutes)
+    elseif hours > 0 then
+      return sformat("%s%i:%02i", sign, hours, minutes)
+    else
+      return sformat("%s%i", sign, minutes)
+    end
+  end
+
+local function div_by(divisor)
+    return function (value)
+        return value / divisor
+    end
+end
+local function bband_div_by(divisor)
+    return function (value)
+        return bband(value) / divisor
+    end
+end
+
+-- Tick based signals
 map[60] = {
   name = "TIME",
-  format=time_format,
+  format=tick_time_format,
 }
 map[-60] = {
   name = "UTIME",
   read = bband,
-  format=time_format,
+  format=tick_time_format,
+}
+map[600] = {
+  name = "TIME (seconds resolution)",
+  read = div_by(60),
+  format=second_time_format,
+}
+map[-600] = {
+  name = "UTIME (seconds resolution)",
+  read = bband_div_by(60),
+  format=second_time_format,
+}
+map[6000] = {
+  name = "TIME (minutes resolution)",
+  read = div_by(60*60),
+  format=minute_time_format,
+}
+map[-6000] = {
+  name = "UTIME (minutes resolution)",
+  read = bband_div_by(60*60),
+  format=minute_time_format,
+}
+-- Second based signals
+map[3600] = {
+  name = "seconds TIME",
+  format=second_time_format,
+}
+map[-3600] = {
+  name = "seconds UTIME",
+  read = bband,
+  format=second_time_format,
+}
+map[36000] = {
+  name = "seconds TIME (minutes resolution)",
+  read = div_by(60),
+  format=minute_time_format,
+}
+map[-36000] = {
+  name = "seconds UTIME (minutes resolution)",
+  read = bband_div_by(60),
+  format=minute_time_format,
+}
+-- Minute based signals
+map[216000] = {
+  name = "minute TIME",
+  format=minute_time_format,
+}
+map[-216000] = {
+  name = "minute UTIME",
+  read = bband,
+  format=minute_time_format,
 }
 
 

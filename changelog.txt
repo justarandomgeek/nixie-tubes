@@ -2,6 +2,8 @@
 Version: 2.1.1
 Date: ????
   Changes:
+    - Add time formatters for signals counting seconds and minutes. For all
+	time formatters that only display seconds or minute resolution.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.0
 Date: 2026-06-23

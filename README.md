@@ -29,8 +29,12 @@ Various alternate display modes are also available for numbers, selected by `sig
 | -4, -8, -16, -32, -64 ...  | unsigned binary fixed point in nths |
 | 10, 100, 1000, 10000, ...  | decimal fixed point in nths |
 | -10, -100, -1000, -10000, ...  | unsigned decimal fixed point in nths |
-| 60 | time |
-| -60 | unsigned time |
+| 60, 600, 6000 | time in ticks displayed with tick, second and minute resolution |
+| 3600, 36000 | time in seconds displayed with seconds and minute resolution |
+| 216000 | time in minutes |
+| -60, -600, -6000 | unsigned time in ticks displayed with tick, seconds and minute resolution |
+| -3600, -36000 | unsigned time in seconds displayed with seconds and minute resolution |
+| -216000 | unsigned time in minutes |
 | 0x41534349 ("ASCI") | four ASCII characters |
 | 0x54595045 ("TYPE") | typecode (automatically applied to `signal-number-type` itself) |
 
